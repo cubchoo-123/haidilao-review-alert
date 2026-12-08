@@ -1,0 +1,3191 @@
+{
+  "generated_at": "2026-12-05T00:40:38",
+  "as_of_date": "2026-12-04",
+  "config": {
+    "rolling_days": 14,
+    "yellow_sigma": 1.5,
+    "red_sigma": 2.0,
+    "min_sample_size": 5,
+    "min_neg_count": 2,
+    "mode": "spc",
+    "min_history_windows": 4,
+    "fallback_increase_threshold": 0.12,
+    "fallback_absolute_threshold": 0.25
+  },
+  "summary_kpi": {
+    "primary_brand": "海底撈",
+    "total_primary_branches": 14,
+    "red_count": 2,
+    "yellow_count": 0,
+    "green_count": 12,
+    "avg_original_rating": 4.77,
+    "avg_true_rating": 4.43,
+    "avg_incentivized_ratio": 0.6436,
+    "total_hidden_negatives": 29
+  },
+  "branches": [
+    {
+      "brand": "海底撈",
+      "branch": "台北慶城店",
+      "region": "北",
+      "lat": 25.052799,
+      "lon": 121.544437,
+      "total_reviews": 85,
+      "recent_reviews": 10,
+      "original_avg_rating": 4.22,
+      "true_avg_rating": 3.65,
+      "rating_inflation_gap": 0.57,
+      "incentivized_count": 36,
+      "incentivized_ratio": 0.4235,
+      "hidden_neg_count": 3,
+      "hidden_neg_ratio": 0.0455,
+      "status": "red",
+      "status_label": "紅燈（商譽預警）",
+      "triggered_dimensions": [
+        {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "spc",
+          "sample_guard_blocked": false,
+          "recent_mentions": 8,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.375,
+          "hist_windows_count": 4,
+          "hist_mean": 0.1469,
+          "hist_std": 0.1061,
+          "yellow_threshold": 0.3061,
+          "red_threshold": 0.3591
+        }
+      ],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "spc",
+          "sample_guard_blocked": true,
+          "recent_mentions": 4,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.25,
+          "hist_windows_count": 4,
+          "hist_mean": 0.1215,
+          "hist_std": 0.1023,
+          "yellow_threshold": 0.275,
+          "red_threshold": 0.3261
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "spc",
+          "sample_guard_blocked": false,
+          "recent_mentions": 8,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.375,
+          "hist_windows_count": 4,
+          "hist_mean": 0.1469,
+          "hist_std": 0.1061,
+          "yellow_threshold": 0.3061,
+          "red_threshold": 0.3591
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 3,
+          "hist_mean": 0.3333,
+          "hist_std": 0.5774,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 3,
+          "hist_mean": 0.8333,
+          "hist_std": 0.2887,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.6667,
+          "hist_windows_count": 3,
+          "hist_mean": 0.6944,
+          "hist_std": 0.1735,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 26,
+          "satisfaction_score": 80.8,
+          "neg_rate": 0.1538,
+          "pos_rate": 0.7692
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 78,
+          "satisfaction_score": 79.5,
+          "neg_rate": 0.2051,
+          "pos_rate": 0.7949
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 5,
+          "satisfaction_score": 80.0,
+          "neg_rate": 0.2,
+          "pos_rate": 0.8
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 7,
+          "satisfaction_score": 21.4,
+          "neg_rate": 0.7143,
+          "pos_rate": 0.1429
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 15,
+          "satisfaction_score": 26.7,
+          "neg_rate": 0.7333,
+          "pos_rate": 0.2667
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "外帶鍋底等候時間過長且內容物僅有封裝湯包",
+          "count": 1
+        },
+        {
+          "pain_point": "假日用餐時間限制及帶位資訊落差導致用餐倉促",
+          "count": 1
+        },
+        {
+          "pain_point": "店員未主動告知醬料及自助吧需額外收費",
+          "count": 1
+        },
+        {
+          "pain_point": "入座後未提供基本餐具且全程缺乏主動服務",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": true,
+        "first_alert_date": "2026-10-19",
+        "total_rating_drop_date": "2026-10-22",
+        "early_warning_days": 3,
+        "early_warning_weeks": 0.4,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台中大遠百店",
+      "region": "中",
+      "lat": 24.1637,
+      "lon": 120.644617,
+      "total_reviews": 102,
+      "recent_reviews": 79,
+      "original_avg_rating": 4.89,
+      "true_avg_rating": 4.61,
+      "rating_inflation_gap": 0.29,
+      "incentivized_count": 74,
+      "incentivized_ratio": 0.7255,
+      "hidden_neg_count": 2,
+      "hidden_neg_ratio": 0.0202,
+      "status": "red",
+      "status_label": "紅燈（商譽預警）",
+      "triggered_dimensions": [
+        {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 16,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.125,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      ],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 16,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.125,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 73,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0411,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.6667,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 1,
+          "hist_mean": 1.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 19,
+          "satisfaction_score": 86.8,
+          "neg_rate": 0.1053,
+          "pos_rate": 0.8421
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 94,
+          "satisfaction_score": 96.8,
+          "neg_rate": 0.0319,
+          "pos_rate": 0.9681
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 4,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 3,
+          "satisfaction_score": 33.3,
+          "neg_rate": 0.6667,
+          "pos_rate": 0.3333
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 1,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "整體服務品質與招待下滑，美甲室維修且冰淇淋口味選擇少",
+          "count": 1
+        },
+        {
+          "pain_point": "美甲服務品質不佳，裡面沒乾且直接脫落",
+          "count": 1
+        },
+        {
+          "pain_point": "撈麵表演時不慎砸傷顧客頭部且溝通無效",
+          "count": 1
+        },
+        {
+          "pain_point": "用餐環境吵雜且有消毒水味，飲料選擇少且醬料須另外收費",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": true,
+        "first_alert_date": "2026-11-30",
+        "total_rating_drop_date": null,
+        "early_warning_days": 7,
+        "early_warning_weeks": 1.0,
+        "unnoticed_by_total_rating": true
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "高雄大遠百店",
+      "region": "南",
+      "lat": 22.613014,
+      "lon": 120.304367,
+      "total_reviews": 103,
+      "recent_reviews": 35,
+      "original_avg_rating": 4.65,
+      "true_avg_rating": 3.8,
+      "rating_inflation_gap": 0.85,
+      "incentivized_count": 73,
+      "incentivized_ratio": 0.7087,
+      "hidden_neg_count": 1,
+      "hidden_neg_ratio": 0.0108,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 4,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.25,
+          "hist_std": 0.3536,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 34,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0882,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0778,
+          "hist_std": 0.0268,
+          "yellow_threshold": 0.1498,
+          "red_threshold": 0.1978
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 1.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 2,
+          "hist_mean": 1.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 14,
+          "satisfaction_score": 85.7,
+          "neg_rate": 0.1429,
+          "pos_rate": 0.8571
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 99,
+          "satisfaction_score": 91.4,
+          "neg_rate": 0.0808,
+          "pos_rate": 0.9091
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 1,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 0,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 4,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "餐廳電話聯繫不上，完全不接聽",
+          "count": 1
+        },
+        {
+          "pain_point": "餐點被遺忘且結帳櫃台人員疏忽導致久候",
+          "count": 1
+        },
+        {
+          "pain_point": "後續服務態度冷漠且生日慶生流程草率",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台南南紡店",
+      "region": "南",
+      "lat": 22.992321,
+      "lon": 120.233439,
+      "total_reviews": 87,
+      "recent_reviews": 15,
+      "original_avg_rating": 4.52,
+      "true_avg_rating": 3.92,
+      "rating_inflation_gap": 0.59,
+      "incentivized_count": 48,
+      "incentivized_ratio": 0.5517,
+      "hidden_neg_count": 6,
+      "hidden_neg_ratio": 0.0779,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 5,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 3,
+          "hist_mean": 0.0627,
+          "hist_std": 0.0569,
+          "yellow_threshold": 0.1347,
+          "red_threshold": 0.1827
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 15,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.0667,
+          "hist_windows_count": 3,
+          "hist_mean": 0.1306,
+          "hist_std": 0.0337,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 3,
+          "hist_mean": 0.6667,
+          "hist_std": 0.5774,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 3,
+          "hist_mean": 0.7222,
+          "hist_std": 0.2546,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 32,
+          "satisfaction_score": 84.4,
+          "neg_rate": 0.0625,
+          "pos_rate": 0.75
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 85,
+          "satisfaction_score": 87.6,
+          "neg_rate": 0.1176,
+          "pos_rate": 0.8706
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 1,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 4,
+          "satisfaction_score": 25.0,
+          "neg_rate": 0.75,
+          "pos_rate": 0.25
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 8,
+          "satisfaction_score": 18.8,
+          "neg_rate": 0.75,
+          "pos_rate": 0.125
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "服務人員態度消極且未主動加水撈湯泡",
+          "count": 1
+        },
+        {
+          "pain_point": "遊戲室裡的陪玩人員態度稍微不好",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "桃園統領店",
+      "region": "北",
+      "lat": 24.991175,
+      "lon": 121.312344,
+      "total_reviews": 87,
+      "recent_reviews": 17,
+      "original_avg_rating": 4.33,
+      "true_avg_rating": 3.74,
+      "rating_inflation_gap": 0.59,
+      "incentivized_count": 41,
+      "incentivized_ratio": 0.4713,
+      "hidden_neg_count": 3,
+      "hidden_neg_ratio": 0.0417,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.3333,
+          "hist_windows_count": 3,
+          "hist_mean": 0.1037,
+          "hist_std": 0.1002,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.2237
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "spc",
+          "sample_guard_blocked": false,
+          "recent_mentions": 16,
+          "recent_neg_count": 4,
+          "recent_neg_rate": 0.25,
+          "hist_windows_count": 4,
+          "hist_mean": 0.1939,
+          "hist_std": 0.1416,
+          "yellow_threshold": 0.4064,
+          "red_threshold": 0.4772
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "spc",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.6667,
+          "hist_windows_count": 4,
+          "hist_mean": 0.25,
+          "hist_std": 0.5,
+          "yellow_threshold": 1.0,
+          "red_threshold": 1.0
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 1,
+          "hist_mean": 1.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.6667,
+          "hist_std": 0.4714,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 23,
+          "satisfaction_score": 87.0,
+          "neg_rate": 0.1304,
+          "pos_rate": 0.8696
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 85,
+          "satisfaction_score": 81.2,
+          "neg_rate": 0.1882,
+          "pos_rate": 0.8118
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 9,
+          "satisfaction_score": 55.6,
+          "neg_rate": 0.3333,
+          "pos_rate": 0.4444
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 2,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 5,
+          "satisfaction_score": 30.0,
+          "neg_rate": 0.6,
+          "pos_rate": 0.2
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "入桌時發現地面有油膩感需要協助清潔",
+          "count": 1
+        },
+        {
+          "pain_point": "高價位但食材湯底普通且店員態度不佳裝潢陽春",
+          "count": 1
+        },
+        {
+          "pain_point": "店員催促客人結帳且未給予適當休息時間",
+          "count": 1
+        },
+        {
+          "pain_point": "生日當天用餐店員完全消失且服務品質差",
+          "count": 1
+        },
+        {
+          "pain_point": "店面周邊環境有異味且有遊民聚集現象",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台北信義ATT店",
+      "region": "北",
+      "lat": 25.034415,
+      "lon": 121.566078,
+      "total_reviews": 89,
+      "recent_reviews": 77,
+      "original_avg_rating": 4.89,
+      "true_avg_rating": 4.38,
+      "rating_inflation_gap": 0.51,
+      "incentivized_count": 73,
+      "incentivized_ratio": 0.8202,
+      "hidden_neg_count": 1,
+      "hidden_neg_ratio": 0.0116,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 26,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 74,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0405,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 5,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.2,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 4,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 26,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 86,
+          "satisfaction_score": 96.5,
+          "neg_rate": 0.0349,
+          "pos_rate": 0.9651
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 5,
+          "satisfaction_score": 80.0,
+          "neg_rate": 0.2,
+          "pos_rate": 0.8
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 2,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 4,
+          "satisfaction_score": 37.5,
+          "neg_rate": 0.5,
+          "pos_rate": 0.25
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "服務人員態度差且推託生日慶生活動",
+          "count": 1
+        },
+        {
+          "pain_point": "服務人員未主動協助撈湯面泡沫且態度消極",
+          "count": 1
+        },
+        {
+          "pain_point": "假日用餐環境較為吵雜",
+          "count": 1
+        },
+        {
+          "pain_point": "限時用餐且店員過早收走餐點服務態度不佳",
+          "count": 1
+        },
+        {
+          "pain_point": "入場報到時遇到困擾需要經理協助溝通",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台中中友店",
+      "region": "中",
+      "lat": 24.152712,
+      "lon": 120.684996,
+      "total_reviews": 94,
+      "recent_reviews": 24,
+      "original_avg_rating": 4.76,
+      "true_avg_rating": 4.47,
+      "rating_inflation_gap": 0.29,
+      "incentivized_count": 51,
+      "incentivized_ratio": 0.5426,
+      "hidden_neg_count": 5,
+      "hidden_neg_ratio": 0.0562,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 9,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.1111,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 22,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.0909,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0315,
+          "hist_std": 0.0042,
+          "yellow_threshold": 0.1035,
+          "red_threshold": 0.1515
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.3333,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.5,
+          "hist_std": 0.7071,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 33,
+          "satisfaction_score": 95.5,
+          "neg_rate": 0.0303,
+          "pos_rate": 0.9394
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 86,
+          "satisfaction_score": 95.3,
+          "neg_rate": 0.0465,
+          "pos_rate": 0.9535
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 11,
+          "satisfaction_score": 90.9,
+          "neg_rate": 0.0909,
+          "pos_rate": 0.9091
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 1,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 6,
+          "satisfaction_score": 33.3,
+          "neg_rate": 0.6667,
+          "pos_rate": 0.3333
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "包廂內冷氣溫度過強容易感到寒冷",
+          "count": 1
+        },
+        {
+          "pain_point": "入座後漏送湯匙與鍋底，且服務人員未主動加湯與倒飲料",
+          "count": 1
+        },
+        {
+          "pain_point": "湯底食材夾雜培養土且處理態度不佳肉品品質低落",
+          "count": 1
+        },
+        {
+          "pain_point": "店內未播放特定偶像LE SSERAFIM的歌曲",
+          "count": 1
+        },
+        {
+          "pain_point": "飲料選項較少且用餐環境較為吵雜",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "新竹大遠百店",
+      "region": "北",
+      "lat": 24.801862,
+      "lon": 120.964666,
+      "total_reviews": 90,
+      "recent_reviews": 90,
+      "original_avg_rating": 4.93,
+      "true_avg_rating": 4.65,
+      "rating_inflation_gap": 0.29,
+      "incentivized_count": 73,
+      "incentivized_ratio": 0.8111,
+      "hidden_neg_count": 0,
+      "hidden_neg_ratio": 0.0,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 18,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 88,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.0227,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.3333,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.3333,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 18,
+          "satisfaction_score": 97.2,
+          "neg_rate": 0.0,
+          "pos_rate": 0.9444
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 88,
+          "satisfaction_score": 97.7,
+          "neg_rate": 0.0227,
+          "pos_rate": 0.9773
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 3,
+          "satisfaction_score": 66.7,
+          "neg_rate": 0.3333,
+          "pos_rate": 0.6667
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 1,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 3,
+          "satisfaction_score": 66.7,
+          "neg_rate": 0.3333,
+          "pos_rate": 0.6667
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "結帳流程繁瑣且重複要求驗證碼造成困擾",
+          "count": 1
+        },
+        {
+          "pain_point": "5人座位安排過小且筷子會刺到牆壁，鍋底上錯",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台中廣三SOGO店",
+      "region": "中",
+      "lat": 24.155359,
+      "lon": 120.661781,
+      "total_reviews": 94,
+      "recent_reviews": 43,
+      "original_avg_rating": 4.84,
+      "true_avg_rating": 4.58,
+      "rating_inflation_gap": 0.26,
+      "incentivized_count": 58,
+      "incentivized_ratio": 0.617,
+      "hidden_neg_count": 0,
+      "hidden_neg_ratio": 0.0,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 9,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0385,
+          "hist_std": 0.0544,
+          "yellow_threshold": 0.1105,
+          "red_threshold": 0.1585
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 41,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.05,
+          "hist_std": 0.0707,
+          "yellow_threshold": 0.122,
+          "red_threshold": 0.17
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 29,
+          "satisfaction_score": 96.6,
+          "neg_rate": 0.0345,
+          "pos_rate": 0.9655
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 79,
+          "satisfaction_score": 97.5,
+          "neg_rate": 0.0253,
+          "pos_rate": 0.9747
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 5,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 1,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 1,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        }
+      },
+      "recent_top_pain_points": [],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台北西門店",
+      "region": "北",
+      "lat": 25.037989,
+      "lon": 121.505737,
+      "total_reviews": 92,
+      "recent_reviews": 67,
+      "original_avg_rating": 4.87,
+      "true_avg_rating": 4.62,
+      "rating_inflation_gap": 0.24,
+      "incentivized_count": 60,
+      "incentivized_ratio": 0.6522,
+      "hidden_neg_count": 1,
+      "hidden_neg_ratio": 0.0114,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 14,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 64,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.0156,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 4,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 4,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 1.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.175,
+          "red_threshold": 0.25
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 20,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 85,
+          "satisfaction_score": 98.2,
+          "neg_rate": 0.0118,
+          "pos_rate": 0.9765
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 4,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 4,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 6,
+          "satisfaction_score": 66.7,
+          "neg_rate": 0.3333,
+          "pos_rate": 0.6667
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "後續服務態度轉趨冷漠且出現嘆氣行為",
+          "count": 1
+        },
+        {
+          "pain_point": "未主動提供水壺加水且莫名被收醬料費",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "新北板橋大遠百店",
+      "region": "北",
+      "lat": 25.013563,
+      "lon": 121.466828,
+      "total_reviews": 105,
+      "recent_reviews": 105,
+      "original_avg_rating": 4.97,
+      "true_avg_rating": 4.88,
+      "rating_inflation_gap": 0.09,
+      "incentivized_count": 80,
+      "incentivized_ratio": 0.7619,
+      "hidden_neg_count": 1,
+      "hidden_neg_ratio": 0.0096,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 21,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 103,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 21,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 103,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 2,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 0,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 1,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "座位空間安排過於擁擠且影響走道動線",
+          "count": 1
+        },
+        {
+          "pain_point": "以往用餐經驗店員忙碌無法協助且招呼不及",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台北京站店",
+      "region": "北",
+      "lat": 25.049627,
+      "lon": 121.516977,
+      "total_reviews": 99,
+      "recent_reviews": 92,
+      "original_avg_rating": 4.97,
+      "true_avg_rating": 4.89,
+      "rating_inflation_gap": 0.08,
+      "incentivized_count": 71,
+      "incentivized_ratio": 0.7172,
+      "hidden_neg_count": 2,
+      "hidden_neg_ratio": 0.0202,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 15,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 88,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 20,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 95,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 3,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 2,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 3,
+          "satisfaction_score": 83.3,
+          "neg_rate": 0.0,
+          "pos_rate": 0.6667
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "餐點價位偏高不便宜",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "高雄漢神巨蛋店",
+      "region": "南",
+      "lat": 22.669328,
+      "lon": 120.302604,
+      "total_reviews": 88,
+      "recent_reviews": 24,
+      "original_avg_rating": 4.88,
+      "true_avg_rating": 4.81,
+      "rating_inflation_gap": 0.07,
+      "incentivized_count": 36,
+      "incentivized_ratio": 0.4091,
+      "hidden_neg_count": 3,
+      "hidden_neg_ratio": 0.0353,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 8,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0312,
+          "hist_std": 0.0442,
+          "yellow_threshold": 0.1032,
+          "red_threshold": 0.1512
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 21,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.0476,
+          "hist_windows_count": 2,
+          "hist_mean": 0.0217,
+          "hist_std": 0.0307,
+          "yellow_threshold": 0.0937,
+          "red_threshold": 0.1417
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.3333,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 1,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 25,
+          "satisfaction_score": 96.0,
+          "neg_rate": 0.04,
+          "pos_rate": 0.96
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 78,
+          "satisfaction_score": 95.5,
+          "neg_rate": 0.0385,
+          "pos_rate": 0.9487
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 5,
+          "satisfaction_score": 80.0,
+          "neg_rate": 0.2,
+          "pos_rate": 0.8
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 1,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 3,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.3333,
+          "pos_rate": 0.3333
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "現場候位叫號混亂且等候時間過長無動靜",
+          "count": 1
+        },
+        {
+          "pain_point": "現場用餐環境太吵雜缺乏安靜空間",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "海底撈",
+      "branch": "台南Focus店",
+      "region": "南",
+      "lat": 22.995597,
+      "lon": 120.210064,
+      "total_reviews": 99,
+      "recent_reviews": 99,
+      "original_avg_rating": 5.0,
+      "true_avg_rating": 5.0,
+      "rating_inflation_gap": 0.0,
+      "incentivized_count": 79,
+      "incentivized_ratio": 0.798,
+      "hidden_neg_count": 1,
+      "hidden_neg_ratio": 0.0101,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 16,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 98,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.5,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 16,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 98,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 2,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 0,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.0,
+          "pos_rate": 0.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 2,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.5,
+          "pos_rate": 0.5
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "大人美甲人數眾多導致用餐結束仍無法做到美甲",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    },
+    {
+      "brand": "青花驕",
+      "branch": "台北中山北店",
+      "region": "北",
+      "lat": 25.051733,
+      "lon": 121.522787,
+      "total_reviews": 80,
+      "recent_reviews": 79,
+      "original_avg_rating": 4.79,
+      "true_avg_rating": 4.78,
+      "rating_inflation_gap": 0.01,
+      "incentivized_count": 3,
+      "incentivized_ratio": 0.0375,
+      "hidden_neg_count": 6,
+      "hidden_neg_ratio": 0.0779,
+      "status": "red",
+      "status_label": "紅燈（商譽預警）",
+      "triggered_dimensions": [
+        {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 5,
+          "recent_neg_count": 4,
+          "recent_neg_rate": 0.8,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "yellow",
+          "status_label": "黃燈（異常注意）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 37,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0811,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      ],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 70,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0429,
+          "hist_windows_count": 1,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "yellow",
+          "status_label": "黃燈（異常注意）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 37,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.0811,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 13,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 6,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.1667,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 5,
+          "recent_neg_count": 4,
+          "recent_neg_rate": 0.8,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 71,
+          "satisfaction_score": 95.1,
+          "neg_rate": 0.0423,
+          "pos_rate": 0.9437
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 37,
+          "satisfaction_score": 89.2,
+          "neg_rate": 0.0811,
+          "pos_rate": 0.8649
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 13,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 6,
+          "satisfaction_score": 83.3,
+          "neg_rate": 0.1667,
+          "pos_rate": 0.8333
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 5,
+          "satisfaction_score": 20.0,
+          "neg_rate": 0.8,
+          "pos_rate": 0.2
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "排骨酥有臭味且服務態度差、趕客並提供劣質提袋",
+          "count": 1
+        },
+        {
+          "pain_point": "有用餐時間限制且限時到點即刻收走鍋具",
+          "count": 1
+        },
+        {
+          "pain_point": "麻辣湯底辣度不足",
+          "count": 1
+        },
+        {
+          "pain_point": "麻辣湯底不夠出色且肉質偏硬",
+          "count": 1
+        },
+        {
+          "pain_point": "包廂服務態度極差且端湯濺出並撞到客人",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": true,
+        "first_alert_date": "2026-12-01",
+        "total_rating_drop_date": null,
+        "early_warning_days": 7,
+        "early_warning_weeks": 1.0,
+        "unnoticed_by_total_rating": true
+      }
+    },
+    {
+      "brand": "青花驕",
+      "branch": "台中公益店",
+      "region": "中",
+      "lat": 24.151046,
+      "lon": 120.630981,
+      "total_reviews": 46,
+      "recent_reviews": 46,
+      "original_avg_rating": 4.8,
+      "true_avg_rating": 4.8,
+      "rating_inflation_gap": 0.0,
+      "incentivized_count": 0,
+      "incentivized_ratio": 0.0,
+      "hidden_neg_count": 2,
+      "hidden_neg_ratio": 0.0465,
+      "status": "red",
+      "status_label": "紅燈（商譽預警）",
+      "triggered_dimensions": [
+        {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 21,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.1429,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      ],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 41,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "red",
+          "status_label": "紅燈（商譽預警）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 21,
+          "recent_neg_count": 3,
+          "recent_neg_rate": 0.1429,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 5,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.2,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 2,
+          "recent_neg_count": 2,
+          "recent_neg_rate": 1.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 41,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 21,
+          "satisfaction_score": 85.7,
+          "neg_rate": 0.1429,
+          "pos_rate": 0.8571
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 5,
+          "satisfaction_score": 80.0,
+          "neg_rate": 0.2,
+          "pos_rate": 0.8
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 3,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 2,
+          "satisfaction_score": 0.0,
+          "neg_rate": 1.0,
+          "pos_rate": 0.0
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "座位鄰近廁所且環境吵雜，服務人員漏單且態度消極",
+          "count": 1
+        },
+        {
+          "pain_point": "報到招呼不周且點餐引導態度欠佳",
+          "count": 1
+        },
+        {
+          "pain_point": "現場候位與入座招呼流程不佳且未說明點餐方式",
+          "count": 1
+        },
+        {
+          "pain_point": "蔬菜份量略小且沒有配合的特約停車場",
+          "count": 1
+        },
+        {
+          "pain_point": "寵物友善政策不够彈性，攜帶外出籠仍須放櫃檯",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": true,
+        "first_alert_date": "2026-12-02",
+        "total_rating_drop_date": null,
+        "early_warning_days": 7,
+        "early_warning_weeks": 1.0,
+        "unnoticed_by_total_rating": true
+      }
+    },
+    {
+      "brand": "青花驕",
+      "branch": "高雄裕誠店",
+      "region": "南",
+      "lat": 22.665615,
+      "lon": 120.305044,
+      "total_reviews": 53,
+      "recent_reviews": 53,
+      "original_avg_rating": 4.91,
+      "true_avg_rating": 4.9,
+      "rating_inflation_gap": 0.01,
+      "incentivized_count": 4,
+      "incentivized_ratio": 0.0755,
+      "hidden_neg_count": 2,
+      "hidden_neg_ratio": 0.0377,
+      "status": "green",
+      "status_label": "綠燈（正常）",
+      "triggered_dimensions": [],
+      "dimensions": {
+        "food_score": {
+          "dimension": "food_score",
+          "dimension_label": "餐點品質",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 40,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "service_score": {
+          "dimension": "service_score",
+          "dimension_label": "服務態度",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 21,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.0476,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "env_score": {
+          "dimension": "env_score",
+          "dimension_label": "環境衛生",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": false,
+          "recent_mentions": 9,
+          "recent_neg_count": 1,
+          "recent_neg_rate": 0.1111,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "price_score": {
+          "dimension": "price_score",
+          "dimension_label": "價格性價比",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 3,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        },
+        "wait_score": {
+          "dimension": "wait_score",
+          "dimension_label": "出餐與候位",
+          "status": "green",
+          "status_label": "綠燈（正常）",
+          "method_used": "fallback",
+          "sample_guard_blocked": true,
+          "recent_mentions": 0,
+          "recent_neg_count": 0,
+          "recent_neg_rate": 0.0,
+          "hist_windows_count": 0,
+          "hist_mean": 0.0,
+          "hist_std": 0.0,
+          "yellow_threshold": 0.072,
+          "red_threshold": 0.12
+        }
+      },
+      "radar_metrics": {
+        "food_score": {
+          "label": "餐點品質",
+          "mentions": 40,
+          "satisfaction_score": 100.0,
+          "neg_rate": 0.0,
+          "pos_rate": 1.0
+        },
+        "service_score": {
+          "label": "服務態度",
+          "mentions": 21,
+          "satisfaction_score": 92.9,
+          "neg_rate": 0.0476,
+          "pos_rate": 0.9048
+        },
+        "env_score": {
+          "label": "環境衛生",
+          "mentions": 9,
+          "satisfaction_score": 88.9,
+          "neg_rate": 0.1111,
+          "pos_rate": 0.8889
+        },
+        "price_score": {
+          "label": "價格性價比",
+          "mentions": 3,
+          "satisfaction_score": 83.3,
+          "neg_rate": 0.0,
+          "pos_rate": 0.6667
+        },
+        "wait_score": {
+          "label": "出餐與候位",
+          "mentions": 0,
+          "satisfaction_score": 50.0,
+          "neg_rate": 0.0,
+          "pos_rate": 0.0
+        }
+      },
+      "recent_top_pain_points": [
+        {
+          "pain_point": "店內冷氣過強偏冷且結帳人員顯得不專注",
+          "count": 1
+        },
+        {
+          "pain_point": "部分服務生服務態度不佳但餐點很讚",
+          "count": 1
+        }
+      ],
+      "early_warning": {
+        "has_recent_alert": false,
+        "first_alert_date": null,
+        "total_rating_drop_date": null,
+        "early_warning_days": 0,
+        "early_warning_weeks": 0.0,
+        "unnoticed_by_total_rating": false
+      }
+    }
+  ],
+  "competitor_benchmark": {
+    "overall": {
+      "海底撈": {
+        "review_count": 1314,
+        "original_avg_rating": 4.77,
+        "true_avg_rating": 4.36,
+        "incentivized_ratio": 0.6492,
+        "hidden_neg_ratio": 0.0235,
+        "dimensions": {
+          "food_score": {
+            "label": "餐點品質",
+            "mentions": 322,
+            "satisfaction_score": 93.3,
+            "neg_rate": 0.0497,
+            "pos_rate": 0.9161
+          },
+          "service_score": {
+            "label": "服務態度",
+            "mentions": 1239,
+            "satisfaction_score": 94.4,
+            "neg_rate": 0.0549,
+            "pos_rate": 0.9419
+          },
+          "env_score": {
+            "label": "環境衛生",
+            "mentions": 60,
+            "satisfaction_score": 78.3,
+            "neg_rate": 0.2,
+            "pos_rate": 0.7667
+          },
+          "price_score": {
+            "label": "價格性價比",
+            "mentions": 28,
+            "satisfaction_score": 35.7,
+            "neg_rate": 0.6071,
+            "pos_rate": 0.3214
+          },
+          "wait_score": {
+            "label": "出餐與候位",
+            "mentions": 62,
+            "satisfaction_score": 37.9,
+            "neg_rate": 0.5806,
+            "pos_rate": 0.3387
+          }
+        }
+      },
+      "青花驕": {
+        "review_count": 179,
+        "original_avg_rating": 4.83,
+        "true_avg_rating": 4.82,
+        "incentivized_ratio": 0.0391,
+        "hidden_neg_ratio": 0.0578,
+        "dimensions": {
+          "food_score": {
+            "label": "餐點品質",
+            "mentions": 152,
+            "satisfaction_score": 97.7,
+            "neg_rate": 0.0197,
+            "pos_rate": 0.9737
+          },
+          "service_score": {
+            "label": "服務態度",
+            "mentions": 79,
+            "satisfaction_score": 89.2,
+            "neg_rate": 0.0886,
+            "pos_rate": 0.8734
+          },
+          "env_score": {
+            "label": "環境衛生",
+            "mentions": 27,
+            "satisfaction_score": 92.6,
+            "neg_rate": 0.0741,
+            "pos_rate": 0.9259
+          },
+          "price_score": {
+            "label": "價格性價比",
+            "mentions": 12,
+            "satisfaction_score": 87.5,
+            "neg_rate": 0.0833,
+            "pos_rate": 0.8333
+          },
+          "wait_score": {
+            "label": "出餐與候位",
+            "mentions": 7,
+            "satisfaction_score": 14.3,
+            "neg_rate": 0.8571,
+            "pos_rate": 0.1429
+          }
+        }
+      }
+    },
+    "by_region": {
+      "北": {
+        "海底撈": {
+          "review_count": 647,
+          "original_avg_rating": 4.76,
+          "true_avg_rating": 4.26,
+          "incentivized_ratio": 0.6708,
+          "hidden_neg_ratio": 0.0182,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 154,
+              "satisfaction_score": 94.5,
+              "neg_rate": 0.0455,
+              "pos_rate": 0.9351
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 620,
+              "satisfaction_score": 93.8,
+              "neg_rate": 0.0613,
+              "pos_rate": 0.9371
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 31,
+              "satisfaction_score": 74.2,
+              "neg_rate": 0.2258,
+              "pos_rate": 0.7097
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 18,
+              "satisfaction_score": 30.6,
+              "neg_rate": 0.6667,
+              "pos_rate": 0.2778
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 37,
+              "satisfaction_score": 41.9,
+              "neg_rate": 0.5405,
+              "pos_rate": 0.3784
+            }
+          }
+        },
+        "青花驕": {
+          "review_count": 80,
+          "original_avg_rating": 4.79,
+          "true_avg_rating": 4.78,
+          "incentivized_ratio": 0.0375,
+          "hidden_neg_ratio": 0.0779,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 71,
+              "satisfaction_score": 95.1,
+              "neg_rate": 0.0423,
+              "pos_rate": 0.9437
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 37,
+              "satisfaction_score": 89.2,
+              "neg_rate": 0.0811,
+              "pos_rate": 0.8649
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 13,
+              "satisfaction_score": 100.0,
+              "neg_rate": 0.0,
+              "pos_rate": 1.0
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 6,
+              "satisfaction_score": 83.3,
+              "neg_rate": 0.1667,
+              "pos_rate": 0.8333
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 5,
+              "satisfaction_score": 20.0,
+              "neg_rate": 0.8,
+              "pos_rate": 0.2
+            }
+          }
+        }
+      },
+      "中": {
+        "海底撈": {
+          "review_count": 290,
+          "original_avg_rating": 4.83,
+          "true_avg_rating": 4.54,
+          "incentivized_ratio": 0.631,
+          "hidden_neg_ratio": 0.0252,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 81,
+              "satisfaction_score": 93.8,
+              "neg_rate": 0.0494,
+              "pos_rate": 0.9259
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 259,
+              "satisfaction_score": 96.5,
+              "neg_rate": 0.0347,
+              "pos_rate": 0.9653
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 20,
+              "satisfaction_score": 85.0,
+              "neg_rate": 0.15,
+              "pos_rate": 0.85
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 5,
+              "satisfaction_score": 60.0,
+              "neg_rate": 0.4,
+              "pos_rate": 0.6
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 8,
+              "satisfaction_score": 50.0,
+              "neg_rate": 0.5,
+              "pos_rate": 0.5
+            }
+          }
+        },
+        "青花驕": {
+          "review_count": 46,
+          "original_avg_rating": 4.8,
+          "true_avg_rating": 4.8,
+          "incentivized_ratio": 0.0,
+          "hidden_neg_ratio": 0.0465,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 41,
+              "satisfaction_score": 100.0,
+              "neg_rate": 0.0,
+              "pos_rate": 1.0
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 21,
+              "satisfaction_score": 85.7,
+              "neg_rate": 0.1429,
+              "pos_rate": 0.8571
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 5,
+              "satisfaction_score": 80.0,
+              "neg_rate": 0.2,
+              "pos_rate": 0.8
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 3,
+              "satisfaction_score": 100.0,
+              "neg_rate": 0.0,
+              "pos_rate": 1.0
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 2,
+              "satisfaction_score": 0.0,
+              "neg_rate": 1.0,
+              "pos_rate": 0.0
+            }
+          }
+        }
+      },
+      "南": {
+        "海底撈": {
+          "review_count": 377,
+          "original_avg_rating": 4.76,
+          "true_avg_rating": 4.38,
+          "incentivized_ratio": 0.626,
+          "hidden_neg_ratio": 0.0311,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 87,
+              "satisfaction_score": 90.8,
+              "neg_rate": 0.0575,
+              "pos_rate": 0.8736
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 360,
+              "satisfaction_score": 93.8,
+              "neg_rate": 0.0583,
+              "pos_rate": 0.9333
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 9,
+              "satisfaction_score": 77.8,
+              "neg_rate": 0.2222,
+              "pos_rate": 0.7778
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 5,
+              "satisfaction_score": 30.0,
+              "neg_rate": 0.6,
+              "pos_rate": 0.2
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 17,
+              "satisfaction_score": 23.5,
+              "neg_rate": 0.7059,
+              "pos_rate": 0.1765
+            }
+          }
+        },
+        "青花驕": {
+          "review_count": 53,
+          "original_avg_rating": 4.91,
+          "true_avg_rating": 4.9,
+          "incentivized_ratio": 0.0755,
+          "hidden_neg_ratio": 0.0377,
+          "dimensions": {
+            "food_score": {
+              "label": "餐點品質",
+              "mentions": 40,
+              "satisfaction_score": 100.0,
+              "neg_rate": 0.0,
+              "pos_rate": 1.0
+            },
+            "service_score": {
+              "label": "服務態度",
+              "mentions": 21,
+              "satisfaction_score": 92.9,
+              "neg_rate": 0.0476,
+              "pos_rate": 0.9048
+            },
+            "env_score": {
+              "label": "環境衛生",
+              "mentions": 9,
+              "satisfaction_score": 88.9,
+              "neg_rate": 0.1111,
+              "pos_rate": 0.8889
+            },
+            "price_score": {
+              "label": "價格性價比",
+              "mentions": 3,
+              "satisfaction_score": 83.3,
+              "neg_rate": 0.0,
+              "pos_rate": 0.6667
+            },
+            "wait_score": {
+              "label": "出餐與候位",
+              "mentions": 0,
+              "satisfaction_score": 50.0,
+              "neg_rate": 0.0,
+              "pos_rate": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

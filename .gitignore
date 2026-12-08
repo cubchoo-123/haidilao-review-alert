@@ -1,0 +1,21 @@
+# Python 編譯與快取檔案
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# 虛擬環境
+.venv/
+venv/
+
+# 環境變數與敏感金鑰（切勿上傳至版本控制）
+.env
+
+# 系統與編輯器暫存檔
+.DS_Store
+*.swp
+*.swo
+
+# 斷點暫存檔與日誌
+*.log
+data/processed/.llm_checkpoint.jsonl

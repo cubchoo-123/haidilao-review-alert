@@ -1,0 +1,19 @@
+# 資料處理與統計運算
+pandas>=2.2.0
+numpy>=1.26.0
+
+# AI 語意引擎（Gemini API + Structured Outputs）
+google-genai>=1.0.0
+pydantic>=2.7.0
+
+# 前端儀表板與互動視覺化
+streamlit>=1.50.0
+plotly>=6.0.0
+
+# 環境變數、進度條與外部匯出檔讀取
+python-dotenv>=1.0.1
+tqdm>=4.66.0
+openpyxl>=3.1.0
+
+# 自動化測試
+pytest>=8.3.0
