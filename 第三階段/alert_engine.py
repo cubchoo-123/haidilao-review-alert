@@ -230,9 +230,9 @@ def _quantify_early_warning(bt_df: pd.DataFrame, drop_threshold: float = 0.10) -
         lead_days = max(0, int((drop_dt - first_alert_dt).days))
         unnoticed = False
     else:
-        # 直到最新日期為止，累積總星等仍未下跌達 0.10 星（傳統方法完全尚未察覺）
+        # 直到最新資料日期為止，累積總星等仍未下跌達 0.10 星（僅統計實際已持續警戒天數，不推測未來）
         drop_date_str = None
-        lead_days = max(7, int((latest_date - first_alert_dt).days))
+        lead_days = max(0, int((latest_date - first_alert_dt).days))
         unnoticed = True
 
     return {

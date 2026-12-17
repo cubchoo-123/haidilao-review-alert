@@ -94,8 +94,12 @@ def build_backtest_dual_axis_chart(
     # 標記首次預警垂直虛線
     first_alert_date = early_info.get("first_alert_date")
     if first_alert_date and first_alert_date in set(bt_df["date"].astype(str)):
+        lead_days = early_info.get("early_warning_days", 0)
         lead_weeks = early_info.get("early_warning_weeks", 0.0)
-        suffix = "（總星等尚未下跌）" if early_info.get("unnoticed_by_total_rating") else ""
+        if early_info.get("unnoticed_by_total_rating"):
+            anno_text = f"預警起始（已警戒 {lead_days} 天，總星等尚未反映）"
+        else:
+            anno_text = f"系統提早預警（提早 {lead_days} 天／約 {lead_weeks:.1f} 週）"
         fig.add_vline(
             x=first_alert_date,
             line_width=2,
@@ -106,7 +110,7 @@ def build_backtest_dual_axis_chart(
             x=first_alert_date,
             y=1.06,
             yref="paper",
-            text=f"系統提早預警（約 {lead_weeks:.1f} 週{suffix}）",
+            text=anno_text,
             showarrow=False,
             font={"color": "#D93025", "size": 12},
             bgcolor="rgba(252, 232, 230, 0.9)",
@@ -164,8 +168,8 @@ def render_backtest_tab(
         first_date = early_info.get("first_alert_date", "-")
         if early_info.get("unnoticed_by_total_rating"):
             early_msg = (
-                f"系統已於 <strong>{first_date}</strong> 提前發出預警（領先至少 <strong>{lead_days} 天 / {lead_weeks:.1f} 週</strong>），"
-                "而傳統 Google 累積總星等截至目前仍尚未顯著下跌！"
+                f"系統已於 <strong>{first_date}</strong> 發出預警（截至最新資料日已持續警戒 <strong>{lead_days} 天</strong>），"
+                "同期間傳統 Google 累積總星等仍尚未顯著反映，後續影響待持續追蹤。"
             )
         else:
             drop_date = early_info.get("total_rating_drop_date", "-")
