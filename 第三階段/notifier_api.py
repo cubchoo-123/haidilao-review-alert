@@ -245,6 +245,8 @@ def get_competitor_radar_data(
         "competitor_scores": [comp_dims[col]["satisfaction_score"] for col in SCORE_COLUMNS],
         "primary_neg_rates": [primary_dims[col]["neg_rate"] for col in SCORE_COLUMNS],
         "competitor_neg_rates": [comp_dims[col]["neg_rate"] for col in SCORE_COLUMNS],
+        "primary_mentions": [int(primary_dims[col]["mentions"]) for col in SCORE_COLUMNS],
+        "competitor_mentions": [int(comp_dims[col]["mentions"]) for col in SCORE_COLUMNS],
     }
 
 

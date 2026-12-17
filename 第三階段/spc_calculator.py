@@ -161,6 +161,16 @@ def evaluate_dimension_alert(
         else:
             status = "green"
 
+    # 產生透明的防呆狀態說明，讓表格中每一列燈號與數字 100% 自洽
+    if sample_guard_blocked:
+        guard_reason = f"觸發防呆（提及數 < {config.min_sample_size}）"
+    elif neg_count_blocked and recent_neg_count > 0:
+        guard_reason = f"觸發防呆（僅 {recent_neg_count} 則偶發負評）"
+    elif neg_count_blocked:
+        guard_reason = "無負評（正常）"
+    else:
+        guard_reason = "通過雙重防呆"
+
     return {
         "dimension": dim_col,
         "dimension_label": DIMENSION_LABELS[dim_col],
@@ -168,6 +178,8 @@ def evaluate_dimension_alert(
         "status_label": SEVERITY_LABELS[status],
         "method_used": method_used,
         "sample_guard_blocked": sample_guard_blocked,
+        "neg_count_blocked": neg_count_blocked,
+        "guard_reason": guard_reason,
         "recent_mentions": recent_mentions,
         "recent_neg_count": recent_neg_count,
         "recent_neg_rate": round(recent_neg_rate, 4),

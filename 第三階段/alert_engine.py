@@ -156,14 +156,20 @@ def compute_branch_backtest(
         dim_rates = {col: dims[col]["recent_neg_rate"] for col in SCORE_COLUMNS}
         max_dim_col = max(SCORE_COLUMNS, key=lambda c: dim_rates[c])
 
-        # 計算近期視窗整體負評率（任何一維度出現 -1 之比例）
+        # 計算近期視窗去灌水後之整體負評率（避免被大量點名店員灌水好評稀釋失真）
         win_start = snap_date - pd.Timedelta(days=config.rolling_days - 1)
         win_df = up_to_df[up_to_df["date_dt"] >= win_start]
-        if not win_df.empty:
-            any_neg_mask = (win_df[SCORE_COLUMNS] == -1).any(axis=1)
+        non_inc_win = win_df[~win_df["is_incentivized"]]
+        eval_win = non_inc_win if not non_inc_win.empty else win_df
+        if not eval_win.empty:
+            any_neg_mask = (eval_win[SCORE_COLUMNS] == -1).any(axis=1)
             overall_recent_neg_rate = float(any_neg_mask.mean())
         else:
             overall_recent_neg_rate = 0.0
+
+        triggered_dim_names = "、".join(
+            d["dimension_label"] for d in alert_eval.get("triggered_dimensions", [])
+        ) or "無"
 
         row: dict[str, Any] = {
             "brand": brand,
@@ -176,9 +182,16 @@ def compute_branch_backtest(
             "max_dim_neg_rate": round(dim_rates[max_dim_col], 4),
             "max_dim_name": DIMENSION_LABELS[max_dim_col],
             "alert_status": alert_eval["status"],
+            "triggered_dims": triggered_dim_names,
         }
         for col in SCORE_COLUMNS:
+            d_info = dims[col]
             row[f"neg_rate_{col}"] = round(dim_rates[col], 4)
+            row[f"status_{col}"] = d_info["status"]
+            row[f"yellow_th_{col}"] = round(float(d_info["yellow_threshold"]), 4)
+            row[f"red_th_{col}"] = round(float(d_info["red_threshold"]), 4)
+            row[f"mentions_{col}"] = int(d_info["recent_mentions"])
+            row[f"neg_cnt_{col}"] = int(d_info["recent_neg_count"])
         rows.append(row)
 
     bt_df = pd.DataFrame(rows)
@@ -404,29 +417,34 @@ def compute_system_analytics(
         )
     )
 
-    # 總部主軸 KPI（聚焦主角品牌海底撈全台分店）
+    # 總部主軸 KPI（統一採「全台有效評論加權平均」，確保分頁 1 與分頁 3 競品對標數字 100% 一致）
     primary_branches = [b for b in branch_records if b["brand"] == PRIMARY_BRAND]
+    primary_reviews = prepared_df[prepared_df["brand"] == PRIMARY_BRAND]
+    primary_non_inc = primary_reviews[~primary_reviews["is_incentivized"]]
+    weighted_orig_avg = (
+        round(float(primary_reviews["rating"].mean()), 2) if not primary_reviews.empty else 0.0
+    )
+    weighted_true_avg = (
+        round(float(primary_non_inc["rating"].mean()), 2)
+        if not primary_non_inc.empty
+        else weighted_orig_avg
+    )
+    weighted_inc_ratio = (
+        round(float(primary_reviews["is_incentivized"].mean()), 4)
+        if not primary_reviews.empty
+        else 0.0
+    )
+
     summary_kpi = {
         "primary_brand": PRIMARY_BRAND,
         "total_primary_branches": len(primary_branches),
+        "total_primary_reviews": int(len(primary_reviews)),
         "red_count": sum(1 for b in primary_branches if b["status"] == "red"),
         "yellow_count": sum(1 for b in primary_branches if b["status"] == "yellow"),
         "green_count": sum(1 for b in primary_branches if b["status"] == "green"),
-        "avg_original_rating": round(
-            float(np.mean([b["original_avg_rating"] for b in primary_branches])), 2
-        )
-        if primary_branches
-        else 0.0,
-        "avg_true_rating": round(
-            float(np.mean([b["true_avg_rating"] for b in primary_branches])), 2
-        )
-        if primary_branches
-        else 0.0,
-        "avg_incentivized_ratio": round(
-            float(np.mean([b["incentivized_ratio"] for b in primary_branches])), 4
-        )
-        if primary_branches
-        else 0.0,
+        "avg_original_rating": weighted_orig_avg,
+        "avg_true_rating": weighted_true_avg,
+        "avg_incentivized_ratio": weighted_inc_ratio,
         "total_hidden_negatives": sum(b["hidden_neg_count"] for b in primary_branches),
     }
 

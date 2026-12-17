@@ -142,31 +142,53 @@ def render_map_tab(snapshot: dict[str, Any], region_filter: str) -> None:
         region_filter=region_filter,
     )
 
-    # 1. 總部關鍵 KPI 卡片列
+    # 依據區域篩選動態對應 KPI（皆採有效評論加權平均，與分頁 3 競品基準表 100% 一致）
+    scope_prefix = "全台" if region_filter == "全部" else f"{region_filter}區"
+    if region_filter == "全部":
+        red_cnt = kpi["red_count"]
+        yellow_cnt = kpi["yellow_count"]
+        green_cnt = kpi["green_count"]
+        store_cnt = kpi["total_primary_branches"]
+        avg_orig = kpi["avg_original_rating"]
+        avg_true = kpi["avg_true_rating"]
+        avg_inc = kpi["avg_incentivized_ratio"]
+        hidden_total = kpi["total_hidden_negatives"]
+    else:
+        reg_stats = snapshot["competitor_benchmark"]["by_region"][region_filter][PRIMARY_BRAND]
+        red_cnt = int((branches_df["status"] == "red").sum())
+        yellow_cnt = int((branches_df["status"] == "yellow").sum())
+        green_cnt = int((branches_df["status"] == "green").sum())
+        store_cnt = int(len(branches_df))
+        avg_orig = float(reg_stats["original_avg_rating"])
+        avg_true = float(reg_stats["true_avg_rating"])
+        avg_inc = float(reg_stats["incentivized_ratio"])
+        hidden_total = int(branches_df["hidden_neg_count"].sum())
+
+    # 1. 總部關鍵 KPI 卡片列（隨區域篩選即時連動）
     col1, col2, col3, col4 = st.columns(4)
     col1.metric(
-        label="全台預警分佈（紅 / 黃 / 綠）",
-        value=f"{kpi['red_count']} / {kpi['yellow_count']} / {kpi['green_count']}",
-        delta=f"共覆蓋 {kpi['total_primary_branches']} 間門市",
+        label=f"{scope_prefix}預警分佈（紅 / 黃 / 綠）",
+        value=f"{red_cnt} / {yellow_cnt} / {green_cnt}",
+        delta=f"共覆蓋 {store_cnt} 間門市",
         delta_color="off",
     )
-    rating_gap = round(kpi["avg_original_rating"] - kpi["avg_true_rating"], 2)
+    rating_gap = round(avg_orig - avg_true, 2)
     col2.metric(
-        label="全台真實星等（vs. 原始星等）",
-        value=f"{kpi['avg_true_rating']:.2f} ★",
-        delta=f"原始 {kpi['avg_original_rating']:.2f}（灌水膨脹 +{rating_gap:.2f}）",
+        label=f"{scope_prefix}真實星等（全評論加權）",
+        value=f"{avg_true:.2f} ★",
+        delta=f"原始 {avg_orig:.2f}（灌水膨脹 +{rating_gap:.2f}）",
         delta_color="inverse",
     )
     col3.metric(
-        label="平均灌水五星評論佔比",
-        value=f"{kpi['avg_incentivized_ratio']:.1%}",
+        label=f"{scope_prefix}灌水五星評論佔比",
+        value=f"{avg_inc:.1%}",
         delta="點名店員／換贈品無實質評價",
         delta_color="off",
     )
     col4.metric(
-        label="累計挖掘 4 星隱性負評",
-        value=f"{kpi['total_hidden_negatives']} 則",
-        delta="人工常忽略的高分潛在抱怨",
+        label=f"{scope_prefix}高分隱性負評（4～5★）",
+        value=f"{hidden_total} 則",
+        delta="給 4～5 星但內文藏有明確抱怨",
         delta_color="off",
     )
 
@@ -175,17 +197,18 @@ def render_map_tab(snapshot: dict[str, Any], region_filter: str) -> None:
     # 2. 左地圖＋右星等落差圖
     map_col, chart_col = st.columns([1.15, 1.0])
     with map_col:
-        st.subheader(f"全台門市即時預警地圖（篩選：{region_filter}）")
-        st.caption("氣泡顏色代表 SPC 燈號，滑鼠移至門市可檢視異常維度、灌水落差與高頻痛點")
+        st.subheader(f"{scope_prefix}門市即時預警地圖")
+        st.caption("💡 看圖重點：氣泡顏色代表當下燈號（紅＝商譽預警、黃＝異常注意、綠＝正常），滑鼠移至門市可檢視異常維度與高頻痛點。")
         st.plotly_chart(build_taiwan_alert_map(branches_df), width="stretch")
 
     with chart_col:
         st.subheader("原始星等 vs. 去灌水真實星等落差")
-        st.caption("依「灌水膨脹落差」由高至低排序，快速辨識表面星等失真的門市")
+        st.caption("💡 看圖重點：灰條為 Google 表面星等、藍條為扣除點名店員／贈品評論後的真實口碑；上下距離越長代表星等虛胖越嚴重。")
         st.plotly_chart(build_rating_gap_chart(branches_df), width="stretch")
 
     # 3. 全台分店總覽表
-    st.subheader("全台門市商譽預警明細表")
+    st.subheader(f"{scope_prefix}門市商譽預警明細表")
+    st.caption("表內「灌水佔比」＝ AI 判定灌水好評筆數 ÷ 該店清洗後有效評論總數；若該店近期全為 5 星評論，扣除灌水後真實星等仍可能維持 5.00。")
     if branches_df.empty:
         st.info("目前篩選條件下查無門市資料。")
         return
@@ -214,7 +237,7 @@ def render_map_tab(snapshot: dict[str, Any], region_filter: str) -> None:
         "真實星等",
         "灌水落差",
         "灌水佔比",
-        "4星隱性負評數",
+        "高分隱性負評（4～5★）",
         "觸發異常維度",
         "近期最高頻痛點",
     ]

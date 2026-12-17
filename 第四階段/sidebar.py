@@ -46,9 +46,10 @@ def render_sidebar(primary_branches: list[str]) -> SidebarSelection:
 
         # 1. 區域與主力分店選擇
         region_filter = st.selectbox(
-            "區域篩選（地圖與總覽）",
+            "區域篩選（分頁 1 地圖、KPI 與明細）",
             options=["全部", "北", "中", "南"],
             index=0,
+            help="切換區域會同步更新分頁 1 的上方 KPI 卡片、互動地圖與明細表。",
         )
 
         # 預設優先選中真實紅燈主力案例（台北慶城店）或次選台南南紡店
@@ -80,6 +81,10 @@ def render_sidebar(primary_branches: list[str]) -> SidebarSelection:
             "閾值判定邏輯",
             options=["SPC 動態閾值（推薦）", "固定比例備案"],
             index=0,
+            help=(
+                "SPC 模式以單店歷史平均 μ ＋ k 倍標準差 σ 計算動態管制線；"
+                "若該店歷史有效視窗不足 4 期或標準差為 0，系統會自動安全降級為固定比例備案。"
+            ),
         )
         alert_mode = "spc" if mode_label.startswith("SPC") else "fallback"
 
@@ -130,6 +135,7 @@ def render_sidebar(primary_branches: list[str]) -> SidebarSelection:
             max_value=10,
             value=int(MIN_DIMENSION_SAMPLE_SIZE),
             step=1,
+            help="雙重防呆：單一維度近期提及數須達此門檻，且至少累積 2 則負評，才允許觸發黃／紅燈，避免少數偶發抱怨造成誤報。",
         )
 
         st.divider()
